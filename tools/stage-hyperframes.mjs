@@ -34,8 +34,15 @@ if (!duration) {
   process.exit(1);
 }
 
-const SKIP_TOP = new Set(["renders", "review", "node_modules", ".git", ".hyperframes", "output", ".waveform-cache", ".thumbnails"]);
-const SKIP_FILE = /\.(mp4|mov|mkv|webm|part)$/i;
+// Scratch, review and provenance-only trees never belong in the public hub:
+// snapshots/ (contact sheets), plates/raw/ (pre-grade captures), .tmp/ and
+// .harness/ (agent scratch), plus raw .wav cue masters (the BGM bed is FLAC).
+const SKIP_TOP = new Set([
+  "renders", "review", "node_modules", ".git", ".hyperframes", "output",
+  ".waveform-cache", ".thumbnails", "snapshots", ".tmp", ".harness",
+  ".s1e", ".s1f", ".s1p",
+]);
+const SKIP_FILE = /\.(mp4|mov|mkv|webm|part|wav|discarded|rework)$/i;
 const outDir = path.join(ROOT, "videos", slug);
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
@@ -46,6 +53,7 @@ fs.cpSync(src, outDir, {
     if (!rel) return true;
     const parts = rel.split(path.sep);
     if (SKIP_TOP.has(parts[0])) return false;
+    if (rel === path.join("plates", "raw") || rel.startsWith(path.join("plates", "raw") + path.sep)) return false;
     if (SKIP_FILE.test(from)) return false;
     return true;
   },
