@@ -1,0 +1,11 @@
+{
+  "kind": "canvas",
+  "output": "s02e02-what-if-gravity-took-a-day-off",
+  "fps": 24,
+  "ar": "9x16",
+  "duration": 34,
+  "frames": 816,
+  "audio": "data/mix.m4a",
+  "share": true,
+  "built_at": "2026-12-06T11:15:38.683Z"
+}
