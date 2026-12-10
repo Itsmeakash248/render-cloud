@@ -109,7 +109,22 @@ function readHyperframesConfig(slug) {
             html.match(/data-duration=["']([0-9.]+)["']/i);
   if (!m) return null;
   const duration = parseFloat(m[1]);
-  const n = duration <= 30 ? 1 : chunks;
+  let hfVersion = "0.8.223";
+  let forceChunks = false;
+  const pkgPath = path.join(VIDEOS, slug, "package.json");
+  if (fs.existsSync(pkgPath)) {
+    try {
+      const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+      const pinned = pkg.dependencies?.hyperframes || pkg.devDependencies?.hyperframes;
+      const inScript = JSON.stringify(pkg.scripts || {}).match(/hyperframes@([0-9][0-9.]*)/);
+      if (pinned) hfVersion = String(pinned).replace(/^[^0-9]*/, "");
+      else if (inScript) hfVersion = inScript[1];
+      if (pkg.renderCloud?.forceChunks === true) forceChunks = true;
+    } catch {
+      // malformed package.json: fall back to the hub default
+    }
+  }
+  const n = forceChunks ? Math.min(chunks, Math.max(1, Math.floor(duration))) : (duration <= 30 ? 1 : chunks);
   const per = duration / n;
   const include = [];
   for (let i = 0; i < n; i++) {
@@ -122,21 +137,6 @@ function readHyperframesConfig(slug) {
       end: end === "" ? "" : end.toFixed(3),
       frames: 0,
     });
-  }
-  // Respect the project's pinned CLI when it names one; the RenderedLabs films
-  // and the Concept Carousel ports use different HyperFrames majors.
-  let hfVersion = "0.8.223";
-  const pkgPath = path.join(VIDEOS, slug, "package.json");
-  if (fs.existsSync(pkgPath)) {
-    try {
-      const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
-      const pinned = pkg.dependencies?.hyperframes || pkg.devDependencies?.hyperframes;
-      const inScript = JSON.stringify(pkg.scripts || {}).match(/hyperframes@([0-9][0-9.]*)/);
-      if (pinned) hfVersion = String(pinned).replace(/^[^0-9]*/, "");
-      else if (inScript) hfVersion = inScript[1];
-    } catch {
-      // malformed package.json: fall back to the hub default
-    }
   }
   return {
     kind: "hyperframes",
