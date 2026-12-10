@@ -127,16 +127,26 @@ function readHyperframesConfig(slug) {
   const n = forceChunks ? Math.min(chunks, Math.max(1, Math.floor(duration))) : (duration <= 30 ? 1 : chunks);
   const per = duration / n;
   const include = [];
-  for (let i = 0; i < n; i++) {
-    const start = i * per;
-    const end = i === n - 1 ? "" : (i + 1) * per;
+  if (n === 1) {
     include.push({
-      id: i,
+      id: 0,
       slug,
-      start: start.toFixed(3),
-      end: end === "" ? "" : end.toFixed(3),
+      start: "",
+      end: "",
       frames: 0,
     });
+  } else {
+    for (let i = 0; i < n; i++) {
+      const start = i * per;
+      const end = i === n - 1 ? duration : (i + 1) * per;
+      include.push({
+        id: i,
+        slug,
+        start: start.toFixed(3),
+        end: end.toFixed(3),
+        frames: 0,
+      });
+    }
   }
   return {
     kind: "hyperframes",
