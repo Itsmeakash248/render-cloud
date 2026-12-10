@@ -1,0 +1,9 @@
+{
+  "name": "kolmanskop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "KOLMANSKOP - 60s deterministic 3D film",
+  "dependencies": {
+    "hyperframes": "0.9.33"
+  }
+}
