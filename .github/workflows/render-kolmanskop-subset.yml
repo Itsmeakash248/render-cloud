@@ -1,0 +1,78 @@
+name: Render Kolmanskop Failed Chunks (subset)
+
+# Recovery workflow: re-render ONLY chunks 7 (21-24s) and 12 (36-39s)
+# from run 48514103771, which were cancelled by the old 60-min timeout.
+# The other 18 chunk artifacts from that run are preserved and stitched
+# locally with these two. Artifact names match render.yml exactly:
+#   chunk-kolmanskop-<id>  containing chunk_<id>.mp4
+
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: "Workers per runner"
+        required: false
+        default: "4"
+      quality:
+        description: "HyperFrames quality"
+        required: false
+        default: "delivery"
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: render-kolmanskop-subset
+  cancel-in-progress: false
+
+jobs:
+  render-chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - id: 7
+            start: "21.000"
+            end: "24.000"
+          - id: 12
+            start: "36.000"
+            end: "39.000"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ensure FFmpeg
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          ffmpeg -version | head -1
+      - name: Install HyperFrames (pinned 0.9.33)
+        run: |
+          npm install -g "hyperframes@0.9.33"
+          hyperframes browser ensure
+      - name: Render HyperFrames chunk ${{ matrix.id }}
+        env:
+          QUALITY: ${{ inputs.quality || 'delivery' }}
+          WORKERS: ${{ inputs.workers || '4' }}
+        run: |
+          OUT="$RUNNER_TEMP/chunk_${{ matrix.id }}.mp4"
+          mkdir -p "$RUNNER_TEMP"
+          CMD="hyperframes render \"videos/kolmanskop\" --workers $WORKERS --quality $QUALITY --start ${{ matrix.start }} --end ${{ matrix.end }} -o \"$OUT\""
+          echo "=== $CMD"
+          eval "$CMD"
+          test -s "$OUT"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,avg_frame_rate,nb_frames -of default=noprint_wrappers=1 "$OUT" || true
+          echo "CHUNK_PATH=$OUT" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-kolmanskop-${{ matrix.id }}
+          path: ${{ env.CHUNK_PATH }}
+          retention-days: 2
+          if-no-files-found: error
