@@ -115,14 +115,15 @@ jobs:
           node-version: 22
       - name: Ensure FFmpeg
         run: |
+          export DEBIAN_FRONTEND=noninteractive
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update -y || true
-            sudo apt-get install -y ffmpeg || true
+            timeout 180 sudo apt-get update -y -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 || true
+            timeout 180 sudo apt-get install -y ffmpeg || true
           fi
           if ! command -v ffmpeg >/dev/null 2>&1; then
             echo "apt ffmpeg unavailable (missing universe repo?) - falling back to static build"
             mkdir -p "$HOME/.local/bin" /tmp/ffstatic
-            curl -fsSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ffmpeg-static.tar.xz
+            curl --max-time 300 --retry 3 -fsSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ffmpeg-static.tar.xz
             tar -xJf /tmp/ffmpeg-static.tar.xz -C /tmp/ffstatic --strip-components=1
             cp /tmp/ffstatic/ffmpeg /tmp/ffstatic/ffprobe "$HOME/.local/bin/"
             echo "$HOME/.local/bin" >> "$GITHUB_PATH"
@@ -210,14 +211,15 @@ jobs:
           node-version: 22
       - name: Ensure FFmpeg
         run: |
+          export DEBIAN_FRONTEND=noninteractive
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update -y || true
-            sudo apt-get install -y ffmpeg || true
+            timeout 180 sudo apt-get update -y -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 || true
+            timeout 180 sudo apt-get install -y ffmpeg || true
           fi
           if ! command -v ffmpeg >/dev/null 2>&1; then
             echo "apt ffmpeg unavailable (missing universe repo?) - falling back to static build"
             mkdir -p "$HOME/.local/bin" /tmp/ffstatic
-            curl -fsSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ffmpeg-static.tar.xz
+            curl --max-time 300 --retry 3 -fsSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ffmpeg-static.tar.xz
             tar -xJf /tmp/ffmpeg-static.tar.xz -C /tmp/ffstatic --strip-components=1
             cp /tmp/ffstatic/ffmpeg /tmp/ffstatic/ffprobe "$HOME/.local/bin/"
             echo "$HOME/.local/bin" >> "$GITHUB_PATH"
