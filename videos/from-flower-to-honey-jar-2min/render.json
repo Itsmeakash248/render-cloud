@@ -1,0 +1,11 @@
+{
+  "kind": "canvas",
+  "output": "from-flower-to-honey-jar-2min",
+  "fps": 30,
+  "ar": "16x9",
+  "duration": 120,
+  "frames": 3600,
+  "audio": "data/mix.m4a",
+  "share": false,
+  "built_at": "2026-12-11T16:49:20.979Z"
+}
