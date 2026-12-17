@@ -1,0 +1,11 @@
+{
+  "kind": "canvas",
+  "output": "how-tpu-works-seg01",
+  "fps": 24,
+  "ar": "16x9",
+  "duration": 64.09,
+  "frames": 1538,
+  "audio": "out/mix.m4a",
+  "share": false,
+  "built_at": "2026-12-17T17:18:42.387Z"
+}
