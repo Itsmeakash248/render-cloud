@@ -7,7 +7,7 @@
  *   hyperframes  videos/<slug>/index.html with data-duration
  *                (RenderedLabs, concept-carousel HyperFrames shorts)
  *   canvas       videos/<slug>/render.json + bundle.tar.gz
- *                (Amber Margins, concept-carousel canvas shorts)
+ *                (WorldsUnmuted, concept-carousel canvas shorts)
  *
  * Usage:
  *   node tools/detect-project.mjs <slug|auto> <kind|auto> <chunks> <workers>

@@ -6,7 +6,7 @@ renders both engines, with **20 runners × 4 workers** by default.
 | Engine | Project shape | Used by |
 |---|---|---|
 | **hyperframes** | `videos/<slug>/index.html` + `data-duration` | RenderedLabs, concept-carousel HyperFrames shorts |
-| **canvas** | `videos/<slug>/render.json` + `bundle.tar.gz` | Amber Margins, concept-carousel canvas shorts |
+| **canvas** | `videos/<slug>/render.json` + `bundle.tar.gz` | WorldsUnmuted, concept-carousel canvas shorts |
 
 Deliverables are attached to a GitHub Release, then the staged source is purged
 from every commit and the run artifacts are deleted. The public repo never keeps
@@ -109,7 +109,7 @@ Concept Carousel shorts have a helper that reads the live duration, encodes the
 WAV bed to AAC, writes `cloud.json`, and calls `stage-canvas.mjs`:
 
 ```bash
-cd /home/akash/Studio/concept-carousel
+cd /home/akash/Studio/channels/concept-carousel
 node tools/cloud-short.mjs shorts/s01e02-what-if-the-moon-was-a-mirror
 ```
 

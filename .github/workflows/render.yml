@@ -5,7 +5,7 @@ name: Render Video
 #   hyperframes  -> videos/<slug>/index.html + data-duration
 #                   RenderedLabs films, concept-carousel HyperFrames shorts
 #   canvas       -> videos/<slug>/render.json + bundle.tar.gz
-#                   Amber Margins, concept-carousel canvas shorts
+#                   WorldsUnmuted, concept-carousel canvas shorts
 #
 # Default dispatch: 20 runners, 4 workers each.
 
