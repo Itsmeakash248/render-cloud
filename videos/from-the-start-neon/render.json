@@ -1,0 +1,11 @@
+{
+  "kind": "canvas",
+  "output": "from-the-start-neon",
+  "fps": 30,
+  "ar": "9x16",
+  "duration": 78.3,
+  "frames": 2349,
+  "audio": "data/mix.m4a",
+  "share": false,
+  "built_at": "2026-12-17T06:59:38.314Z"
+}
