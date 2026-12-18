@@ -1,0 +1,11 @@
+{
+  "kind": "canvas",
+  "output": "how-windmill-works-seg01",
+  "fps": 24,
+  "ar": "16x9",
+  "duration": 67.18,
+  "frames": 1612,
+  "audio": "out/mix.m4a",
+  "share": false,
+  "built_at": "2026-12-18T16:41:55.590Z"
+}
