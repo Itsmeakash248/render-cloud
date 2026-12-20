@@ -1,0 +1,11 @@
+{
+  "kind": "canvas",
+  "output": "how-led-tv-works-seg04",
+  "fps": 24,
+  "ar": "16x9",
+  "duration": 64.881,
+  "frames": 1557,
+  "audio": "out/mix.m4a",
+  "share": false,
+  "built_at": "2026-12-20T09:18:39.655Z"
+}
