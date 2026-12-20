@@ -1,0 +1,11 @@
+{
+  "kind": "canvas",
+  "output": "how-ac-dc-motor-works-seg06",
+  "fps": 24,
+  "ar": "16x9",
+  "duration": 70.546,
+  "frames": 1693,
+  "audio": "out/mix.m4a",
+  "share": false,
+  "built_at": "2026-12-20T03:55:50.560Z"
+}
