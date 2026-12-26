@@ -1,0 +1,11 @@
+{
+  "kind": "canvas",
+  "output": "jet-engine-horsepower-seg04",
+  "fps": 30,
+  "ar": "16x9",
+  "duration": 68,
+  "frames": 2040,
+  "audio": "out/mix.m4a",
+  "share": false,
+  "built_at": "2026-12-26T11:06:19.571Z"
+}
