@@ -1,0 +1,11 @@
+{
+  "kind": "canvas",
+  "output": "fusion-seg06",
+  "fps": 30,
+  "ar": "16x9",
+  "duration": 65.4,
+  "frames": 1962,
+  "audio": "out/mix.m4a",
+  "share": false,
+  "built_at": "2026-12-28T13:31:44.099Z"
+}
