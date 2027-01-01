@@ -1,0 +1,11 @@
+{
+  "kind": "canvas",
+  "output": "photonic-chips-light-seg03",
+  "fps": 30,
+  "ar": "16x9",
+  "duration": 87.759,
+  "frames": 2633,
+  "audio": "out/mix.m4a",
+  "share": false,
+  "built_at": "2027-01-01T06:22:03.990Z"
+}
